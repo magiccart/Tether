@@ -280,6 +280,12 @@ could run in, and their command line could take a script's lines as its own comm
     refused and what has it is left as it was. **Duplicate** copies each selected item beside it
     (`cp -R -p`, `Copy-Item -Recurse` on Windows) under the next free name such as `report-1.pdf` —
     like a paste into the folder it came from, nothing is replaced.
+  - A folder opened in the list (one click) is listed once, read-only, with the same `find`/`stat`
+    or `ls` (PowerShell on Windows) as the folder shown; its contents appear below it, indented,
+    and are listed again when the folder shown is refreshed, and once more (quietly, keeping what
+    was shown until the answer lands) when it is opened from a listing cached before. Browsing into
+    a folder (double-click) also counts as listing it, so its row shows a chevron when you come
+    back to its parent. Nothing is written for any of this.
   - Paste (⌘V) of items copied on the same server copies them there with `cp -R -p` (or moves them
     with `mv`, *Move Here*), never into themselves (PowerShell's `Copy-Item` / `Move-Item` on
     Windows). Items copied on another server are downloaded to this Mac, uploaded as any upload,
